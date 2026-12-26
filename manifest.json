@@ -1,7 +1,7 @@
 {
 	"id": "handy-sync",
 	"name": "Handy-Sync",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"minAppVersion": "1.13.0",
 	"description": "Gleicht Notizen am Handy ohne Git mit einem GitHub-Repo ab: beim Öffnen automatisch holen, per Knopf hochladen.",
 	"author": "Lukas",

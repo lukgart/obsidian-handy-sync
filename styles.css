@@ -25,7 +25,7 @@
 .handy-sync-pill.is-busy .svg-icon { animation: handy-sync-spin 1.2s linear infinite; }
 @keyframes handy-sync-spin { to { transform: rotate(360deg); } }
 
-.handy-sync-list { max-height: 45vh; overflow-y: auto; margin: var(--size-4-3) 0; }
+.handy-sync-list { flex-shrink: 0; max-height: 45vh; overflow-y: auto; margin: var(--size-4-3) 0; }
 .handy-sync-list div { padding: 3px 0; overflow-wrap: anywhere; }
 .handy-sync-kind { display: inline-block; min-width: 5.5em; color: var(--text-muted); }
 .handy-sync-kind.is-delete, .handy-sync-warning { color: var(--text-error); }
