@@ -491,6 +491,8 @@ class HandySync extends Plugin {
 			const touch = path => { this.touched.add(path); window.clearTimeout(this.touchTimer); this.touchTimer = window.setTimeout(() => void this.recount(), 1500) }
 			for (const event of ['create', 'modify', 'delete']) this.registerEvent(this.app.vault.on(event, f => touch(f.path)))
 			this.registerEvent(this.app.vault.on('rename', (f, old) => { touch(old); touch(f.path) }))
+			// Reihenfolge und Icons liegen in versteckten Dateien, dafür meldet Obsidian nur „raw“
+			this.registerEvent(this.app.vault.on('raw', path => { if (path.split('/').includes(SORT_DIR)) touch(path) }))
 			this.register(() => window.clearTimeout(this.touchTimer))
 			this.registerDomEvent(document, 'visibilitychange', () => {
 				if (!document.hidden && this.settings.auto && Date.now() - this.lastPull > 20000) void this.fetchNews(false)
